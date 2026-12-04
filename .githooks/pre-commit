@@ -1,0 +1,3 @@
+#!/bin/sh
+# 커밋 직전에 데이터 유출 검사를 돌립니다. 걸리면 커밋이 만들어지지 않습니다.
+node tools/guard.mjs --staged || exit 1

@@ -1,0 +1,49 @@
+# 배포: main에 올라오면 ① 데이터 유출 검사 ② site 폴더만 Pages로 배포.
+# 검사에 걸리면 배포하지 않습니다. tools·README 등은 홈페이지로 나가지 않습니다.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 기본 권한은 읽기만. 배포 단계에만 필요한 권한을 줍니다.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 데이터 유출 검사
+        run: node tools/guard.mjs
+
+  deploy:
+    needs: guard
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,34 @@
+# 허용목록 방식: 기본은 전부 제외하고, 아래에 적은 것만 깃에 올라갑니다.
+# 새 파일이 실수로 올라가는 일을 막기 위한 첫 번째 겹입니다.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/SECURITY.md
+!/site/
+!/tools/
+!/.githooks/
+!/.github/
+
+# site 안에서도 화면 코드 확장자만 허용합니다.
+/site/**
+!/site/**/
+!/site/*.html
+!/site/*.js
+!/site/*.css
+# 암호화된 화면 묶음 (열쇠는 구글 시트에만 있음)
+!/site/app.sealed
+
+# 어느 폴더든 데이터 파일은 절대 금지 (위 허용보다 뒤에 있어 우선합니다)
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.json
+*.gs
+*.env
+*.pem
+*.key
+*.sqlite
+*.db

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 보안 규칙: 이 페이지는 자기 파일과 구글 로그인·시트·앱스크립트 API에만 연결할 수 있습니다.
+     blob: 은 열쇠로 푼 화면 묶음을 실행하는 데만 씁니다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: https://accounts.google.com/gsi/client; style-src 'self' blob: 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://sheets.googleapis.com https://script.googleapis.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self' data: blob:; font-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>검수 도구</title>
+<link id="loader-css" rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="loader">
+  <section class="card">
+    <h1>검수 도구</h1>
+    <p class="muted">이 주소에는 업무 자료도, 화면 코드도 없습니다. 회사 구글 계정으로 로그인하면 공유받은 시트에서 열쇠를 읽어 화면을 엽니다.</p>
+    <label class="field">
+      <span>검수 시트 주소</span>
+      <input id="sheet-url" type="url" autocomplete="off" spellcheck="false" placeholder="구글 시트 주소를 붙여 넣으세요">
+    </label>
+    <label class="check"><input id="remember" type="checkbox"> 이 기기에서 시트 주소 기억하기 (주소만 저장)</label>
+    <button id="btn-login" type="button">구글 계정으로 로그인</button>
+    <p id="connect-msg" class="msg" role="status"></p>
+  </section>
+</main>
+<script src="loader.js"></script>
+</body>
+</html>
